@@ -1,10 +1,10 @@
-package go_elastic_logger
+package logger
 
 import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/elastic/go-elasticsearch/v8"
+	"github.com/elastic/go-elasticsearch/v7"
 	"io"
 	"os"
 	"runtime"
