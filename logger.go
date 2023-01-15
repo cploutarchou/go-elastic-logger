@@ -4,13 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/elastic/go-elasticsearch/v7"
 	"io"
 	"os"
 	"runtime"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/elastic/go-elasticsearch/v8"
 )
 
 type LogLevel int
@@ -60,7 +61,7 @@ func log(level LogLevel, message string) {
 	case FATAL:
 		levelStr = "FATAL"
 	}
-	
+
 	pc, file, line, ok := runtime.Caller(2)
 	if !ok {
 		file = "???"
